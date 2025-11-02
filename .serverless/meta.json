@@ -1,0 +1,89 @@
+{
+  "C:\\Users\\carbo\\Downloads\\lab 3\\calculadora\\serverless.yml": {
+    "versionFramework": "4.22.0",
+    "servicePath": "C:\\Users\\carbo\\Downloads\\lab 3\\calculadora\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "org": "victorudea",
+      "app": "calculadoraserverless",
+      "service": "calculadora",
+      "custom": {
+        "wsgi": {
+          "app": "app.app"
+        }
+      },
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.12",
+        "stage": "dev",
+        "region": "us-east-1",
+        "versionFunctions": true
+      },
+      "functions": {
+        "api": {
+          "handler": "wsgi_handler.handler",
+          "events": [
+            {
+              "http": {
+                "path": "/",
+                "method": "ANY"
+              }
+            },
+            {
+              "http": {
+                "path": "/{proxy+}",
+                "method": "ANY"
+              }
+            }
+          ],
+          "name": "calculadora-dev-api"
+        }
+      },
+      "plugins": [
+        "serverless-wsgi"
+      ]
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.12",
+      "stage": "dev",
+      "region": "us-east-1",
+      "versionFunctions": true
+    },
+    "dashboard": {
+      "isEnabledForService": true,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": {
+        "providers": true,
+        "monitoring": false
+      },
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": "8ysLk58snkjJLLxjPg",
+      "serviceProvider": {
+        "accessKeyId": "<REDACTED>",
+        "secretAccessKey": "<REDACTED>",
+        "sessionToken": "<REDACTED>",
+        "$source": {
+          "CREDENTIALS_CODE": "<REDACTED>"
+        }
+      },
+      "instanceParameters": null
+    },
+    "serviceRawFile": "# \"org\" ensures this Service is used with the correct Serverless Framework Access Key.\norg: victorudea\n# \"app\" enables Serverless Framework Dashboard features and sharing them with other Services.\napp: calculadoraserverless\n# \"service\" is the name of this project. This will also be added to your AWS resource names.\nservice: calculadora\n\ncustom:\n  wsgi:\n    app: app.app\n\nprovider:\n  name: aws\n  runtime: python3.12\n  # Uncomment to easily set up a custom domain. Read the docs for more details:\n  # https://www.serverless.com/framework/docs/providers/aws/guide/domains\n  # domain: api.example.com\n\nfunctions:\n  api:\n    handler: wsgi_handler.handler\n    events:\n      - http:\n          path: /\n          method: ANY\n      - http:\n          path: /{proxy+}\n          method: ANY\n\nplugins:\n  - serverless-wsgi\n",
+    "command": [
+      "wsgi",
+      "serve"
+    ],
+    "options": {},
+    "orgId": "d91750dc-19ba-4a28-be2c-a44372845b7c",
+    "orgName": "victorudea",
+    "userId": "yHTFDXStj7k9m6jL3k",
+    "userName": "victorudea",
+    "serviceProviderAwsAccountId": "164990027495",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}
