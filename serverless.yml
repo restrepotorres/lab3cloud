@@ -1,8 +1,5 @@
-# "org" ensures this Service is used with the correct Serverless Framework Access Key.
 org: victorudea
-# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
 app: calculadoraserverless
-# "service" is the name of this project. This will also be added to your AWS resource names.
 service: calculadora
 
 custom:
@@ -12,9 +9,6 @@ custom:
 provider:
   name: aws
   runtime: python3.12
-  # Uncomment to easily set up a custom domain. Read the docs for more details:
-  # https://www.serverless.com/framework/docs/providers/aws/guide/domains
-  # domain: api.example.com
 
 functions:
   api:
@@ -29,3 +23,4 @@ functions:
 
 plugins:
   - serverless-wsgi
+  - serverless-python-requirements

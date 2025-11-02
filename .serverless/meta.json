@@ -40,7 +40,8 @@
         }
       },
       "plugins": [
-        "serverless-wsgi"
+        "serverless-wsgi",
+        "serverless-python-requirements"
       ]
     },
     "provider": {
@@ -69,10 +70,9 @@
       },
       "instanceParameters": null
     },
-    "serviceRawFile": "# \"org\" ensures this Service is used with the correct Serverless Framework Access Key.\norg: victorudea\n# \"app\" enables Serverless Framework Dashboard features and sharing them with other Services.\napp: calculadoraserverless\n# \"service\" is the name of this project. This will also be added to your AWS resource names.\nservice: calculadora\n\ncustom:\n  wsgi:\n    app: app.app\n\nprovider:\n  name: aws\n  runtime: python3.12\n  # Uncomment to easily set up a custom domain. Read the docs for more details:\n  # https://www.serverless.com/framework/docs/providers/aws/guide/domains\n  # domain: api.example.com\n\nfunctions:\n  api:\n    handler: wsgi_handler.handler\n    events:\n      - http:\n          path: /\n          method: ANY\n      - http:\n          path: /{proxy+}\n          method: ANY\n\nplugins:\n  - serverless-wsgi\n",
+    "serviceRawFile": "org: victorudea\napp: calculadoraserverless\nservice: calculadora\n\ncustom:\n  wsgi:\n    app: app.app\n\nprovider:\n  name: aws\n  runtime: python3.12\n\nfunctions:\n  api:\n    handler: wsgi_handler.handler\n    events:\n      - http:\n          path: /\n          method: ANY\n      - http:\n          path: /{proxy+}\n          method: ANY\n\nplugins:\n  - serverless-wsgi\n  - serverless-python-requirements",
     "command": [
-      "wsgi",
-      "serve"
+      "remove"
     ],
     "options": {},
     "orgId": "d91750dc-19ba-4a28-be2c-a44372845b7c",
@@ -80,10 +80,29 @@
     "userId": "yHTFDXStj7k9m6jL3k",
     "userName": "victorudea",
     "serviceProviderAwsAccountId": "164990027495",
-    "serviceProviderAwsCfStackId": null,
-    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackName": "calculadora-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:164990027495:stack/calculadora-dev/216a3320-b79a-11f0-abf1-125b0343d4ab",
+    "serviceProviderAwsCfStackCreated": "2025-11-02T03:15:06.327Z",
     "serviceProviderAwsCfStackUpdated": null,
-    "serviceProviderAwsCfStackStatus": null,
-    "serviceProviderAwsCfStackOutputs": null
+    "serviceProviderAwsCfStackStatus": "CREATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "ApiLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:164990027495:function:calculadora-dev-api:1",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-calculadora-dev-ApiLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "ServiceEndpoint",
+        "OutputValue": "https://nqtf171p0b.execute-api.us-east-1.amazonaws.com/dev",
+        "Description": "URL of the service endpoint",
+        "ExportName": "sls-calculadora-dev-ServiceEndpoint"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-us-east-1-af356131-1c23",
+        "ExportName": "sls-calculadora-dev-ServerlessDeploymentBucketName"
+      }
+    ]
   }
 }
